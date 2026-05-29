@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Первый концерт — 26 ноября 2026</title>
+  <meta name="description" content="Первый концерт. 26 ноября 2026, Нижний Новгород, Руки ВВерх! Бар." />
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --bg2:#111118;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.1);
+      --text:#f5f5f7;
+      --muted:#b8b8c2;
+      --accent:#ff3d7f;
+      --accent2:#7c5cff;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(circle at top, #1a1024 0%, var(--bg) 45%, #050507 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .grid{
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:80px 80px;
+      mask-image:radial-gradient(circle at center, black 20%, transparent 70%);
+      opacity:.35;
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:32px;
+      width:100%;
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      border-radius:999px;
+      color:var(--muted);
+      backdrop-filter:blur(12px);
+      margin-bottom:18px;
+      font-size:14px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 18px rgba(255,61,127,.7)}
+    h1{
+      font-size:clamp(48px,8vw,92px);
+      line-height:.95;
+      margin:0 0 18px;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+    }
+    .lead{
+      font-size:clamp(18px,2vw,22px);
+      color:var(--muted);
+      line-height:1.6;
+      max-width:650px;
+      margin:0 0 28px;
+    }
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px 22px;
+      border-radius:16px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.25s ease;
+      box-shadow:var(--shadow);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;
+    }
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-secondary{
+      background:rgba(255,255,255,.05);
+      border-color:var(--line);
+      color:var(--text);
+    }
+    .btn-secondary:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+    .event-card{
+      padding:28px;
+    }
+    .event-title{
+      font-size:18px;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .event-meta{
+      display:grid;
+      gap:14px;
+      margin-top:18px;
+    }
+    .meta-item{
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(0,0,0,.2);
+      border:1px solid var(--line);
+    }
+    .meta-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+    .meta-value{font-size:18px;font-weight:700}
+    .section{
+      padding:84px 0 0;
+    }
+    .section h2{
+      font-size:clamp(30px,4vw,48px);
+      margin:0 0 18px;
+      letter-spacing:-.04em;
+    }
+    .section p, .section li{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:17px;
+    }
+    .cols{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .feature{
+      padding:24px;
+      min-height:180px;
+    }
+    .feature h3{
+      margin:0 0 10px;
+      font-size:20px;
+    }
+    .ticket-box{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:center;
+      padding:24px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+    .faq{
+      display:grid;
+      gap:14px;
+    }
+    details{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px 18px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      font-size:18px;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    footer{
+      padding:70px 0 28px;
+      color:var(--muted);
+      text-align:center;
+      font-size:14px;
+    }
+    .footer-line{
+      width:100%;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+      margin-bottom:24px;
+    }
+    @media (max-width: 920px){
+      .hero-inner,.cols{grid-template-columns:1fr}
+      .hero{min-height:auto;padding:80px 0 40px}
+      h1{max-width:9ch}
+    }
+    @media (max-width: 640px){
+      .wrap{padding:18px}
+      .section{padding:60px 0 0}
+      .btn{width:100%}
+      .cta-row{flex-direction:column}
+      .ticket-box{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><span class="dot"></span> 26 ноября 2026 · Нижний Новгород</div>
+          <h1>Первый концерт</h1>
+          <p class="lead">
+            Первый живой вечер, где музыка звучит не через экран, а прямо перед тобой.
+            Вечер энергии, зала, света и настоящего концерта.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#tickets">Купить билет</a>
+            <a class="btn btn-secondary" href="#about">Подробнее</a>
+          </div>
+        </div>
+
+        <div class="card event-card">
+          <div class="event-title">Информация о событии</div>
+          <div class="event-meta">
+            <div class="meta-item">
+              <div class="meta-label">Дата</div>
+              <div class="meta-value">26 ноября 2026</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Город</div>
+              <div class="meta-value">Нижний Новгород</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Место</div>
+              <div class="meta-value">Руки ВВерх! Бар</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Адрес</div>
+              <div class="meta-value">Нижне-Волжская набережная, 23</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Сбор гостей</div>
+              <div class="meta-value">18:00</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Начало</div>
+              <div class="meta-value">19:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>О концерте</h2>
+      <p>
+        «Первый концерт» — это не просто выступление, а первый живой вечер,
+        в котором музыка, энергия и атмосфера работают на одну цель:
+        чтобы зал почувствовал каждую песню.
+      </p>
+      <p>
+        Здесь не будет лишнего шума. Только звук, свет, сцена и момент,
+        который хочется запомнить.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Что тебя ждет</h2>
+      <div class="cols">
+        <div class="card feature">
+          <h3>Живой звук</h3>
+          <p>Треки, которые звучат иначе на сцене — честно, громко и в моменте.</p>
+        </div>
+        <div class="card feature">
+          <h3>Настоящая атмосфера</h3>
+          <p>Зал, свет, движение и ощущение большого события без лишней постановки.</p>
+        </div>
+        <div class="card feature">
+          <h3>Контакт с залом</h3>
+          <p>Это вечер, где артист и публика становятся частью одного ритма.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tickets">
+      <h2>Билеты</h2>
+      <div class="card ticket-box">
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted)">Выбери свой билет и приходи на первый концерт.</p>
+          <p style="margin:0;font-size:18px;font-weight:700">Руки ВВерх! Бар · 26.11.2026 · Нижний Новгород</p>
+        </div>
+        <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener">Купить билет</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Во сколько начало?</summary>
+          <p>Сбор гостей — в 18:00, начало концерта — в 19:30.</p>
+        </details>
+        <details>
+          <summary>Где проходит концерт?</summary>
+          <p>Руки ВВерх! Бар, Нижний Новгород, Нижне-Волжская набережная, 23.</p>
+        </details>
+        <details>
+          <summary>Сколько лет должно быть посетителю?</summary>
+          <p>Вход 18+.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-line"></div>
+      <div>Первый концерт · Нижний Новгород · 26 ноября 2026</div>
+    </footer>
+  </main>
+</body>
+</html>
